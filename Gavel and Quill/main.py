@@ -17,13 +17,18 @@ async def webhook(request: Request):
     """
     Endpoint to handle Paddle webhook callbacks.
     """
-    body = await request.body()
-    verified = verify_webhook(body)
 
-    if verified:
-        # In Day 2: Update your database with subscription status here
-        print("Webhook verified and processed")
-        return {"message": "Webhook processed successfully"}
-    else:
-        print("Webhook verification failed")
-        return {"message": "Verification failed"}
+    body = await request.body()
+    print("Webhook received! Data:", body.decode())
+
+    # Simulate DB update
+    user_id = "example_user_id"
+    status = "active"
+    update_user_subscription(user_id, status)
+
+    return {"message": "Webhook processed successfully (test mode)"}
+
+
+def update_user_subscription(user_id, status):
+    # Simulated DB logic (for now just prints)
+    print(f"🔄 Updating user {user_id} subscription status to: {status}")
